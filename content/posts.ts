@@ -39,6 +39,24 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: "atsicloud-requisition-to-payroll",
+    title: "AtsIcloud: one platform from requisition to payroll",
+    excerpt:
+      "A typical staffing desk moves a placement through five tools and retypes it at every hand-off. AtsIcloud keeps one consultant, one requisition and one placement as the same records from the first submission to the last invoice.",
+    date: "2026-11-15",
+    author: "Resource Innovative Technologies",
+    readTime: "6 min read",
+    category: "Products",
+    tags: ["AtsIcloud", "ATS", "Staffing", "Onboarding", "Compliance"],
+    body: [
+      {
+        paragraphs: [
+          "AtsIcloud is an applicant tracking and staffing platform that carries a placement from the first requisition to the last invoice in one system. Recruiting, onboarding, compliance, eSignature, timesheets and invoicing share the same records, so nothing is retyped between steps and nothing is lost in a hand-off.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "building-real-ai-quality-gates",
     title: "Vibes Are Not an Eval: Building Real Quality Gates for AI",
     excerpt:
@@ -262,7 +280,8 @@ export const POSTS: Post[] = [
 ];
 
 export function getAllPosts(): Post[] {
-  return [...POSTS].sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Newest first; posts with the same date keep their order in POSTS.
+  return [...POSTS].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
 export function getPost(slug: string): Post | undefined {
