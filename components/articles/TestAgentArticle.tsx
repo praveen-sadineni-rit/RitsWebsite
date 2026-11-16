@@ -158,7 +158,7 @@ export default function TestAgentArticle() {
         <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "linear-gradient(rgba(232,181,61,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(232,181,61,.05) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
         <div className="relative max-w-5xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <div>
-            <Link href="/insights" className="inline-flex items-center gap-1.5 text-white/50 hover:text-white text-xs font-semibold mb-6 transition-colors">
+            <Link href="/insights" className="flex w-fit items-center gap-1.5 text-white/50 hover:text-white text-xs font-semibold mb-6 transition-colors">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               All insights
             </Link>

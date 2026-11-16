@@ -100,7 +100,7 @@ export default function StaffAugArticle() {
         <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "linear-gradient(rgba(232,181,61,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(232,181,61,.06) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
         <div aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ width: 560, height: 560, background: "radial-gradient(circle, rgba(232,181,61,.12) 0%, transparent 70%)" }} />
         <div className="relative max-w-3xl mx-auto">
-          <Link href="/insights" className="inline-flex items-center gap-1.5 text-white/50 hover:text-white text-xs font-semibold mb-6 transition-colors">
+          <Link href="/insights" className="flex w-fit mx-auto items-center gap-1.5 text-white/50 hover:text-white text-xs font-semibold mb-6 transition-colors">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             All insights
           </Link>
