@@ -11,6 +11,7 @@ import AiEvalArticle from "@/components/articles/AiEvalArticle";
 import LlmCostArticle from "@/components/articles/LlmCostArticle";
 import RagArticle from "@/components/articles/RagArticle";
 import AiAgentsArticle from "@/components/articles/AiAgentsArticle";
+import TestAgentArticle from "@/components/articles/TestAgentArticle";
 
 // Posts that have a bespoke, fully-designed layout instead of the generic renderer.
 const CUSTOM_ARTICLES: Record<string, React.ComponentType> = {
@@ -21,6 +22,7 @@ const CUSTOM_ARTICLES: Record<string, React.ComponentType> = {
   "llm-cost-optimization": LlmCostArticle,
   "rag-that-actually-works": RagArticle,
   "building-ai-agents-that-work": AiAgentsArticle,
+  "from-requirement-to-proof-ai-test-agent": TestAgentArticle,
 };
 
 export function generateStaticParams() {

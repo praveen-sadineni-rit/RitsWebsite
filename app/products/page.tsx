@@ -99,6 +99,41 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      {/* RITS AI TEST AGENT — highlight */}
+      <section className="py-16 px-6" style={{ background: "linear-gradient(135deg, #0a1628 0%, #0f2447 55%, #1B3C6E 100%)" }}>
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-5 text-[11px] font-bold uppercase tracking-widest" style={{ background: "rgba(232,181,61,0.12)", border: "1px solid rgba(232,181,61,0.3)", color: "#F3C34E" }}>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#F3C34E" }} />
+              Built at RITS · Software Factory
+            </span>
+            <h2 className="text-white font-black leading-tight mb-4" style={{ fontSize: "clamp(1.6rem,3.2vw,2.3rem)", letterSpacing: "-0.02em" }}>
+              AI Test Agent: from requirement <span style={{ color: "#E8B53D" }}>to proof.</span>
+            </h2>
+            <p className="text-white/60 leading-relaxed mb-6 max-w-xl">
+              Give it a URL or a Jira story. It writes the requirements, the test plan, the test data and the test cases, runs them, and reports every result and defect back into Jira. Read-only by design, with people in control of anything that changes data.
+            </p>
+            <a href="/insights/from-requirement-to-proof-ai-test-agent" className="btn-primary">
+              Read how it works
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              ["5", "steps, requirement to results"],
+              ["149", "test cases from one Jira story"],
+              ["88 + 50", "client and AI test values"],
+              ["0", "forms submitted on live sites"],
+            ].map(([n, l]) => (
+              <div key={l} className="rounded-2xl p-5" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
+                <p className="font-black text-2xl leading-none mb-1.5" style={{ color: "#F3C34E" }}>{n}</p>
+                <p className="text-white/50 text-xs leading-snug">{l}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-16 px-6" style={{ background: "linear-gradient(135deg, #E8B53D 0%, #1B3C6E 100%)" }}>
         <div className="max-w-3xl mx-auto text-center">

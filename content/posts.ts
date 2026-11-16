@@ -21,6 +21,24 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "from-requirement-to-proof-ai-test-agent",
+    title: "From Requirement to Proof: Inside RITS's AI Test Agent",
+    excerpt:
+      "What if the proof could start the moment the requirement exists? Our AI Test Agent reads a requirement, plans the testing, prepares the data, writes the cases, runs them, and reports every result and defect back into Jira.",
+    date: "2026-11-15",
+    author: "Resource Innovative Technologies",
+    readTime: "7 min read",
+    category: "AI & Machine Learning",
+    tags: ["AI Test Agent", "Software Factory", "QA Automation", "Jira", "Test Data"],
+    body: [
+      {
+        paragraphs: [
+          "Every software team knows the gap between a requirement and the proof that it works. The AI Test Agent, part of the RITS Software Factory, starts that proof the moment the requirement exists: requirements, a test plan, test data, test cases, an execution run and defect reports, all written to Jira and shown live on a single page.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "building-real-ai-quality-gates",
     title: "Vibes Are Not an Eval: Building Real Quality Gates for AI",
     excerpt:
