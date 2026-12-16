@@ -22,6 +22,9 @@ type Job = {
   openings?: number;
   responsibilities?: string[];
   applyEmails?: string[];
+  // Posting window (MM/DD/YYYY, inclusive). When set, the job is shown only on those dates.
+  postFrom?: string;
+  postUntil?: string;
 };
 
 const jobs: Job[] = [
@@ -214,6 +217,20 @@ const jobs: Job[] = [
     description:
       "Seeking qualified Sr. Programmer Analyst with a master's in Analytical Chemistry or Science and 12 months of work experience to perform statistical programming to develop models for prediction, estimation of responses, and tuning of parameters based on clinical research data. Works directly with project team leaders and client representatives to conduct team meetings, develop and maintain project timelines, assess and forecast resources, and ensure adherence to study budgets and any relevant contractual obligations or limits with clients. Develops SAS programs to implement the end-to-end data flow to support the data models, along with procedures to correct data inconsistencies during data loads from operational sources. Establishes connections to various data servers like Medidata Rave, Oracle Clinical, and Veeva Vault CDMS using SAS engines and defining the options for data transfer in an efficient manner. Frequent/occasional travel may be required to unanticipated work-site locations within the US as a roving employee. No relocation required.",
     skills: ["SAS", "Statistical Programming", "Clinical Research Data", "Medidata Rave", "Oracle Clinical", "Veeva Vault CDMS", "Data Modeling"],
+    mailApply: true,
+  },
+  {
+    id: 16,
+    title: "Data Engineer",
+    department: "Engineering",
+    location: "Rock Hill, SC",
+    type: "Full-time",
+    openDate: "12/21/2026",
+    closeDate: "01/15/2027",
+    postFrom: "12/21/2026",
+    description:
+      "Seeking qualified Data Engineer with master's in Science or Engg or CS and 6 months of work experience to design, develop, and maintain scalable data pipelines and data processing systems to support analytics and machine learning initiatives. Work extensively with Databricks and PySpark to build distributed data workflows for processing large-scale datasets and utilize AWS services such as AWS Glue for ETL operations, Amazon Redshift and Aurora PostgreSQL for data storage and warehousing, and Airflow for workflow orchestration and scheduling. Extracting, transforming, and loading (ETL) data from multiple sources, including Teradata and cloud databases, while ensuring data quality, consistency, and reliability. Work with Python to implement data processing logic and contribute to building Generative AI-based solutions, including agentic workflows, to automate and enhance data-driven processes. Frequent/occasional travel may be required to unanticipated work-site locations within US as a roving employee. No relocation required.",
+    skills: ["Databricks", "PySpark", "AWS Glue", "Amazon Redshift", "Aurora PostgreSQL", "Airflow", "ETL", "Teradata", "Python", "Generative AI"],
     mailApply: true,
   },
 ];
@@ -480,8 +497,29 @@ export default function CareersPage() {
   const [sortBy, setSortBy] = useState<"featured" | "newest" | "az">("featured");
   const [visibleCount, setVisibleCount] = useState(PAGE);
 
-  const locations = useMemo(() => Array.from(new Set(jobs.map((j) => j.location))).sort(), []);
-  const jobTypes = useMemo(() => Array.from(new Set(jobs.map((j) => j.type))).sort(), []);
+  // Jobs with a posting window appear only inside it. The date is read in the browser after
+  // mount (this page is statically generated), so a scheduled job is hidden until then.
+  const [today, setToday] = useState<number | null>(null);
+  useEffect(() => {
+    const n = new Date();
+    setToday(new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime());
+  }, []);
+  const liveJobs = useMemo(() => {
+    const day = (d: string) => {
+      const [m, dd, y] = d.split("/").map(Number);
+      return new Date(y, m - 1, dd).getTime();
+    };
+    return jobs.filter((j) => {
+      if (!j.postFrom && !j.postUntil) return true;
+      if (today === null) return false;
+      if (j.postFrom && today < day(j.postFrom)) return false;
+      if (j.postUntil && today > day(j.postUntil)) return false;
+      return true;
+    });
+  }, [today]);
+
+  const locations = useMemo(() => Array.from(new Set(liveJobs.map((j) => j.location))).sort(), [liveJobs]);
+  const jobTypes = useMemo(() => Array.from(new Set(liveJobs.map((j) => j.type))).sort(), [liveJobs]);
 
   const filteredJobs = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -490,7 +528,7 @@ export default function CareersPage() {
       const [m, dd, y] = d.split("/").map(Number);
       return new Date(y, m - 1, dd).getTime() || 0;
     };
-    const list = jobs.filter((j) => {
+    const list = liveJobs.filter((j) => {
       if (activeFilter !== "All" && j.department !== activeFilter) return false;
       if (locFilter && j.location !== locFilter) return false;
       if (typeFilter && j.type !== typeFilter) return false;
@@ -503,7 +541,7 @@ export default function CareersPage() {
     if (sortBy === "az") return [...list].sort((a, b) => a.title.localeCompare(b.title));
     if (sortBy === "newest") return [...list].sort((a, b) => parse(b.openDate) - parse(a.openDate));
     return list;
-  }, [activeFilter, query, locFilter, typeFilter, sortBy]);
+  }, [liveJobs, activeFilter, query, locFilter, typeFilter, sortBy]);
 
   const visibleJobs = filteredJobs.slice(0, visibleCount);
 
